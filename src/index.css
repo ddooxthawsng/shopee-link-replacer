@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════
+   THEMES — applied via data-theme on <html>
+   ═══════════════════════════════════════════ */
+
+:root, [data-theme="light"] {
+  --bg-void:    243, 244, 246; /* #f3f4f6 */
+  --bg-surface: 255, 255, 255; /* #ffffff */
+  --bg-panel:   255, 255, 255; /* #ffffff */
+  --border:     229, 231, 235; /* #e5e7eb */
+  --border-mid: 209, 213, 221; /* #d1d5db */
+  --text-dim:   107, 114, 128; /* #6b7280 */
+  --text-ghost: 75, 85, 99;    /* #4b5563 */
+  --text-silver:31, 41, 55;    /* #1f2937 */
+  --text-snow:  17, 24, 39;    /* #111827 */
+  
+  --shopee-dim: 254, 226, 226;
+  --success-dim:220, 252, 231;
+  --warn-dim:   254, 243, 199;
+  --error-dim:  254, 226, 226;
+  --accent-dim: 224, 231, 255;
+}
+
+[data-theme="dark"] {
+  --bg-void:    10, 10, 11;    /* #0a0a0b */
+  --bg-surface: 17, 17, 20;    /* #111114 */
+  --bg-panel:   24, 24, 29;    /* #18181d */
+  --border:     42, 42, 53;    /* #2a2a35 */
+  --border-mid: 58, 58, 72;    /* #3a3a48 */
+  --text-dim:   107, 107, 128; /* #6b6b80 */
+  --text-ghost: 148, 148, 168; /* #9494a8 */
+  --text-silver:200, 200, 220; /* #c8c8dc */
+  --text-snow:  240, 240, 248; /* #f0f0f8 */
+  
+  --shopee-dim: 61, 21, 16;
+  --success-dim:13, 40, 24;
+  --warn-dim:   42, 31, 8;
+  --error-dim:  42, 15, 15;
+  --accent-dim: 26, 26, 58;
+}
+
+/* Rest of the themes skipped for brevity unless needed, 
+   but applying RGB logic to the most important ones */
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: rgb(var(--bg-void));
+    color: rgb(var(--text-snow));
+    font-family: 'DM Sans', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: rgb(var(--bg-panel));
+    border: 1px solid rgb(var(--border));
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+  }
+
+  .btn-primary {
+    background: #ee4d2d;
+    color: #ffffff !important;
+    font-weight: 700;
+    padding: 10px 24px;
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 12px rgba(238, 77, 45, 0.25);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: #f05d40;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(238, 77, 45, 0.35);
+  }
+  .btn-primary:active:not(:disabled) { transform: translateY(0); }
+  .btn-primary:disabled {
+    background: rgb(var(--border));
+    color: rgb(var(--text-dim)) !important;
+    opacity: 0.6;
+  }
+
+  .btn-ghost {
+    background: rgb(var(--bg-surface));
+    color: rgb(var(--text-ghost));
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid rgb(var(--border));
+    transition: all 0.2s ease;
+  }
+  .btn-ghost:hover {
+    background: rgb(var(--bg-void));
+    color: rgb(var(--text-snow));
+  }
+}

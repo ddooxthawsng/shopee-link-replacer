@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "convertlink-21b56"
+  },
+  "targets": {
+    "convertlink-21b56": {
+      "hosting": {
+        "ngocanh": [
+          "ngocanh"
+        ]
+      }
+    }
+  }
+}
